@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Anadolu Uygarlıkları</title>
+    <style>
+        body {
+            background: linear-gradient(135deg, #e0f2f1 0%, #b3e5fc 50%, #81d4fa 100%);
+            margin: 0;
+            padding: 20px 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            transition: background 0.5s ease;
+        }
+        .arkaplan {
+            background-color: #ffffff;
+            width: 90%;            
+            max-width: 1100px;    
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+        }
+        .banner 
+        { 
+            width: 100%; line-height: 0; 
+        }
+        #bannerResim 
+        { 
+            width: 100%; height: auto; display: block; object-fit: cover; 
+        }
+        h1 {
+            background-color: #d32f2f;
+            color: white;
+            margin: 0;
+            padding: 25px;
+            text-align: center;
+            font-size: 1.8rem;
+        }
+        .menu 
+        { 
+            width: 100%; 
+            background-color: #37474f; 
+            padding: 15px 0; 
+        }
+        .button-container {
+            display: flex; justify-content: center; flex-wrap: wrap; gap: 12px; padding: 0 15px;
+        }
+        .custom-btn {
+            border: none; padding: 12px 18px; border-radius: 10px; font-weight: bold;
+            cursor: pointer; transition: all 0.3s ease; color: white; font-size: 0.9rem; min-width: 110px;
+        }
+        .custom-btn:hover 
+        { 
+            transform: translateY(-3px); 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.3); 
+        }
+        .action-btn 
+        { 
+            background: linear-gradient(135deg, #ff9800, #f44336);
+        }
+        .theme-btn 
+        { 
+            background: #263238; border: 1px solid #546e7a; 
+        }
+        .menuicbolum 
+        { 
+            padding: 25px; background-color: #fafafa; min-height: 300px; 
+        }
+        .quiz-container 
+        { 
+            display: flex; flex-direction: column; gap: 15px; 
+        }
+        .lacivert-kutu 
+        { 
+            background-color: #0d1b3d; padding: 15px; border-radius: 12px; 
+        }
+        .soru-kutu
+        { 
+            background-color: white;
+            padding: 15px; 
+            border-radius: 8px; 
+            color: black; 
+            transition: background 0.3s; 
+        }
+        .correct 
+        { 
+            background-color: #4CAF50 !important; color: white !important; 
+        }
+        .wrong 
+        { 
+            background-color: #f44336 !important; color: white !important; 
+        }
+        .empty 
+        { 
+            background-color: #FFD54F !important; color: black !important; 
+        }
+        body.dark-mode 
+        { 
+            background: linear-gradient(135deg, #0f2027, #203a43, #2c5364); 
+        }
+        body.dark-mode .arkaplan 
+        { 
+            background-color: #1a1a1a !important; 
+        }
+        body.dark-mode .menuicbolum 
+        { 
+            background-color: #5c8295; 
+        }
+        body.dark-mode .soru-kutu 
+        { 
+            background-color: #2c2c2c; color: white; 
+        }
+        body.dark-mode .soru-kutu.correct 
+        { 
+            background-color: #2e7d32 !important; 
+        }
+        body.dark-mode .soru-kutu.wrong 
+        { 
+            background-color: #c62828 !important; 
+        }
+        body.dark-mode .soru-kutu.empty 
+        { 
+            background-color: #f9a825 !important; color: black !important; 
+        }
+    </style>
+</head>
+<body>
+
+<div class="arkaplan">
+    <h1 id="anaBaslik">Anadolu Uygarlıkları: İyonyalılar</h1>
+    <div class="banner">
+        <img id="bannerResim" src="iyonya.png" alt="Medeniyet Görseli">
+    </div>
+
+    <div class="menu" style="background-color: #455a64;"> 
+        <div class="button-container">
+            <button onclick="icerikGoster('okuma')" class="custom-btn action-btn">📖 Okuma</button>
+            <button onclick="icerikGoster('dinleme')" class="custom-btn action-btn">🎧 Dinleme</button>
+            <button onclick="icerikGoster('soru')" class="custom-btn action-btn">❓ Soru-Cevap</button>
+            <button onclick="temaDegistir()" id="themeBtn" class="custom-btn theme-btn">🌙 Gece Modu</button>
+        </div>
+    </div>  
+
+    <div class="menuicbolum" id="icerikAlani">
+        <p style="text-align:center; color:#000000; margin-top:50px;">Başlamak için bir bölüm seçiniz.</p>
+    </div>
+</div>
+
+<script>
+    function temaDegistir() {
+        document.body.classList.toggle("dark-mode");
+        const btn = document.getElementById("themeBtn");
+        btn.innerText = document.body.classList.contains("dark-mode") 
+            ? "☀️ Gündüz Modu" 
+            : "🌙 Gece Modu";
+    }
+
+    function icerikGoster(tur) 
+    {
+        const alan = document.getElementById("icerikAlani");
+        if(tur === "okuma") 
+        {
+            alan.innerHTML = uygarliklar.iyonya.okuma;
+        } 
+        else if(tur === "dinleme") 
+        {
+            alan.innerHTML = `<div style="text-align:center; padding:50px;">
+                                <audio controls>
+                                    <source src="${uygarliklar.iyonya.dinleme}">
+                                </audio>
+                              </div>`;
+        } 
+        else if(tur === "soru") 
+        {
+            alan.innerHTML = `<div class="quiz-container">
+                ${[1,2,3,4,5,6,7,8,9,10].map(i => `
+                <div class="lacivert-kutu">
+                    <div class="soru-kutu" id="qBox${i}">
+                        <p><strong>${i}) ${soruGetir(i)}</strong></p>
+                        ${secenekGetir(i)}
+                    </div>
+                </div>`).join("")}
+                <div style="text-align:center; padding:20px;">
+                    <button class="custom-btn action-btn" onclick="cevapKontrol()">Kontrol Et</button>
+                    <div id="sonuc" style="margin-top:15px; font-weight:bold;"></div>
+                </div>
+            </div>`;
+        }
+    }
+
+    const uygarliklar = {
+        iyonya: { 
+            baslik: "Anadolu Uygarlıkları: İyonya", 
+            resim: "iyonya.png", 
+            okuma: `
+            <div class="okuma-bolum"><h3>1. Bölüm: Tarihsel Temeller</h3><p>
+            İyonyalılar, Batı Anadolu kıyılarında şehir devletleri kurmuştur.
+            Tarihsel Temelleri: MÖ 1200'lerde Yunanistan’dan gelen Akaların Batı Anadolu kıyılarına (İzmir ve Aydın çevresi) yerleşmesiyle kurulmuşlardır. 
+            Tek bir devlet yerine, ayrı ayrı bağımsız şehir devletinden oluşan İyon Birliği çatısı altında toplanmışlardır. 
+            Deniz ticareti sayesinde hızla zenginleşen bu şehirler, antik dünyanın bilim ve sanat merkezi haline gelmiştir. 
+            MÖ 6. yüzyılda Persler tarafından fethedilmiş, ancak kültürel ve ticari faaliyetlerini sürdürmüşlerdir. 
+            MÖ 5. yüzyılda Atina'nın liderliğindeki Delos Birliği'ne katılarak Yunan dünyasının önemli bir parçası olmuşlardır. 
+            İyonyalılar, özellikle felsefe, matematik, astronomi ve tıp alanlarında büyük ilerlemeler kaydetmişlerdir. 
+            Thales, Anaksimandros ve Anaksimenes gibi filozoflar, evrenin temel prensiplerini sorgulayarak Batı düşüncesinin temellerini atmışlardır. 
+            Ayrıca Herodot gibi tarihçilerle tarihe objektif bir bakış açısı kazandırmışlardır. Denizcilik ve ticaretteki üstünlükleri 
+            sayesinde Akdeniz'in dört bir yanına yayılmış, kültürel etkileşimleriyle de bölgenin zenginleşmesine katkıda bulunmuşlardır.
+            </p>
+            <table border="2"><tr><td><img src="resim/thales.jpg" alt="İyonyalılar" style="width:500px; max-width:280px; height:auto;"></td>
+            <td><img src="resim/heraklitos.jpg" alt="İyonyalılar" style="width:100%; max-width:500px; height:290px;"></td></tr></table></div>
+
+            <hr class="ayirici">
+            <div class="okuma-bolum"><h3>2. Bölüm: Sosyal ve Siyasi Yapı</h3>
+            <p>
+            İyonyalılar, merkezi bir krallık yerine <strong>"polis"</strong> adı verilen bağımsız şehir devletleri şeklinde örgütlenmişlerdir.
+            Türkiye'de kurulmuş polis şehir devletleri;
+            <ul type="square">
+            <li><strong>İzmir</strong></li>
+            <ol type="1">
+            <li>Efes (Ephesos): Selçuk, İzmir yakınlarında bulunur; antik dünyanın en önemli ticaret ve din merkezlerinden biridir.</li>
+            <li>Foça (Phokaia): İzmir'in kuzeyinde yer alan önemli bir denizci ve kolonyalist şehirdir.</li>
+            <li>İzmir (Smyrna): Başlangıçta bir Aiol şehri olsa da sonradan İyon Birliği'ne dahil olmuştur.</li>
+            <li>Teos: İzmir, Seferihisar (Sığacık) yakınlarında bulunur; antik çağda sanatçıların merkezi olarak tanınmıştır.</li>
+            <li>Erythrai: İzmir, Çeşme (Ildırı) yakınlarında yer alan bir sahil kentidir.</li>
+            <li>Klazomenai: İzmir, Urla yakınlarında bulunur; antik zeytinyağı işliği ile bilinir.</li>
+            <li>Lebedos: İzmir, Seferihisar ve Ürkmez arasında yer alan nispeten küçük bir şehir devletidir.</li>
+            <li>Kolophon: İzmir, Menderes (Değirmendere) yakınlarında yer alan güçlü bir süvari birliğiyle ünlü şehirdir.</li>
+            <li>Kyme (Aliağa): Aiolis bölgesinin en büyük ve en önemli şehir devletidir.</li>
+            <li>Larissa (Menemen): Bölgenin savunma ve tarım merkezlerinden biridir.</li>
+            <li>Pitane (Çandarlı): Önemli bir liman kenti olarak faaliyet göstermiştir.</li>
+            </ol>
+            <li><strong>Aydın</strong></li>
+            <ol type="1">
+            <li>Milet (Miletos): Didim, Aydın yakınlarında yer alır; felsefe ve bilimin doğduğu yer olarak bilinir.</li>
+            <li>Priene: Aydın, Söke yakınlarında bulunur; düzenli şehir planlaması ve mimarisiyle tanınır.</li>
+            <li>Myus: Aydın, Söke yakınlarında yer alan küçük bir liman kentidir.Söke yakınlarında, Milet'in doğusunda kurulmuştur.</li>
+            </ol>
+            <li><strong>Diğer İller</strong></li>
+            <ol type="1">
+            <li><strong>Çanakkale Assos</strong> (Behramkale): Çanakkale sınırlarında yer alan ve günümüzde "en iyi korunmuş Yunan şehir devleti örneği" olarak kabul edilen polistir.</li>
+            <li><strong>Balıkesir Adramytteion</strong> (Edremit): Balıkesir, Edremit yakınlarında bulunan önemli bir İyon şehir devletidir.</li>
+            <li><strong> Muğla Knidos</strong> (Datça): Bilim ve sanatta ileri gitmiş, iki limanlı meşhur bir şehir devletidir.</li>
+            <li><strong>Halikarnassos</strong> (Bodrum): Bir dönem Doris birliğine dahil olan, Dünyanın Yedi Harikası'ndan biri olan Mausoleum'a ev sahipliği yapmış kenttir.</li>
+            <li><strong>Denizli Laodikeia</strong> (Denizli): Pamukkale yakınlarında bulunan, ticaret ve sağlık merkezi olarak bilinen bir İyon şehridir.</li>
+            </ul>
+            Siyasi yönetim, zamanla krallıktan aristokrasiye ve ardından tiranlıklara evrilmiş; bu çok sesli yapı demokrasinin ilk adımlarına zemin hazırlamıştır. 
+            Deniz ticareti sayesinde zenginleşen özgür vatandaşlar, toplumun dinamik yapısını oluşturmuş ve sınıflar arası etkileşimi artırmıştır.
+            </p>
+            <table border="2"><tr><td><img src="resim/iyonpolisdevlet.png" alt="İyonyalılar" style="width:100%; max-width:500px; height:auto;"></td></tr></table>
+            </div>
+
+            <hr class="ayirici">
+            <div class="okuma-bolum"><h3>3. Bölüm: Kültürel Miras</h3>
+            <p>
+            Bilim ve felsefenin beşiği sayılan İyonya; Thales, Hipokrat ve Herodot gibi isimlerle akılcı düşüncenin temelini atmıştır. 
+            Mimari alanda geliştirdikleri zarif "İyon nizamı", bugün hala modern yapılarda etkisini sürdüren estetik bir ekol yaratmıştır. 
+            Fenike alfabesini geliştirerek Yunan alfabesine dönüştürmeleri ve destan kültürüyle (Homeros) Batı edebiyatının ilk büyük eserlerini vermeleri, 
+            en kalıcı mirasları arasındadır.
+            Kültürel alanda İyonyalılar, sadece felsefe değil, edebiyat ve mimaride de devrim yaratmışlardır. 
+            Batı edebiyatının temel taşı kabul edilen <strong>İlyada ve Odysseia</strong> destanları bu topraklarda Homeros tarafından derlenmiştir
+            </p>
+            <table border="2"><tr>
+            <td><img src="resim/ilyada ve odessiya.png" alt="İyonyalılar" style="width:100%; height:300px;"></td>
+            </tr></table>
+            </p>
+            
+            </div>
+        `,
+            dinleme: "ses/iyonyases.mp3" 
+        }
+    };
+
+    function soruGetir(i){
+        const sorular = { 
+            1:"Aşağıdakilerden hangisi İzmir'de kurulmuş bir İyon şehir devletidir ?", 
+            2:"Özellikle Yunan şehir devletlerinde kullanılan 'polis' kavramı neyi ifade eder ?", 
+            3:"İyonyalıların deniz ticaretinde gelişmiş olmaları, hangi kolonileri kurmalarına olanak sağlamıştır ?",
+            4:"Aşağıdaki şehirlerden hangisi İyonya'nın en önemli ticaret ve kültür merkezlerinden biri değildir ?", 
+            5:"İyonya'da özgür düşünce ortamının bulunması, aşağıdakilerden hangisinin gelişmesine doğrudan katkı sağlamıştır ?",
+            6:"'Felsefenin babası' olarak kabul edilen Miletli bilim insanı kimdir ?", 
+            7:"'Tarihin babası' olarak bilinen İyonyalı tarihçi kimdir ?", 
+            8:"İyonyalıların kullandığı ve Yunan alfabesinin temelini oluşturan alfabe hangisidir ?", 
+            9:"İyonyalıların bağımsızlığına son veren ve Anadolu'yu ele geçiren Doğu kökenli imparatorluk hangisidir ?", 
+            10:"İyonya şehir devletlerinde aristokratik yönetimin zayıflamasıyla ortaya çıkan ve halkın desteğini alarak yönetimi ele geçiren kişilere ne ad verilirdi ?" 
+        };
+        return sorular[i];
+    }
+
+    function secenekGetir(i){
+        const secenekler = {
+            1:["Milet","Samos","Phokaia","Priene"],
+            2:["Saray","Postane","Hastane","Şehir devleti"],
+            3:["Akdeniz ve Karadeniz","Hindistan","Mezopatamya","Kafkasya"],
+            4:["Assos","Efes","Sardes","Milet"],
+            5:["Tarım teknikleri","Bilim ve Felsefe","Tek tanrılı inanç","Askeri düzen"],
+            6:["Thales","Anaksimandros","Heraclitus","Parmenides"],
+            7:["Anaksimandros","Herodot","Platon","Aristoteles"],
+            8:["Sümer Çivi Yazısı","Yunan Alfabesi","Mısır Hieroglifleri","Fenike Alfabesine"],
+            9:["Pers İmparatorluğu","Asur İmparatorluğu","Babil İmparatorluğu","Hitit İmparatorluğu"],
+            10:["Demokrasi","Aristokrasi","Oligarşi","Tiranlık"]
+        };
+        return secenekler[i].map((s,idx)=>`
+            <label style="display:block; margin:5px 0; cursor:pointer;">
+                <input type="radio" name="q${i}" value="${String.fromCharCode(65+idx)}"> ${String.fromCharCode(65+idx)}) ${s}
+            </label>`).join("");
+    }
+
+    function cevapKontrol() {
+        const dogruCevaplar = { 1:"C", 2:"D", 3:"A", 4:"C", 5:"B", 6:"A", 7:"B", 8:"D", 9:"A", 10:"D" };
+        let d = 0, y = 0, b = 0;
+        for(let i=1; i<=10; i++) {
+            const box = document.getElementById(`qBox${i}`);
+            const selected = document.querySelector(`input[name="q${i}"]:checked`);
+            box.classList.remove("correct", "wrong", "empty");
+            if(!selected) { 
+                b++; box.classList.add("empty"); 
+            } else if(selected.value === dogruCevaplar[i]) { 
+                d++; box.classList.add("correct"); 
+            } else { 
+                y++; box.classList.add("wrong"); 
+            }
+        }
+        document.getElementById("sonuc").innerHTML = `✅ Doğru: ${d} | ❌ Yanlış: ${y} | ⚠️ Boş: ${b}`;
+    }
+</script>
+</body>
+</html>
